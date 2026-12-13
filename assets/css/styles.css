@@ -72,7 +72,7 @@ body {
   line-height: 1.65;
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -1597,6 +1597,13 @@ h3 {
   color: var(--ink-muted);
 }
 
+.contact-item__value,
+.hotline-item__value,
+.footer-links li,
+.doctor-card__schedule {
+  overflow-wrap: anywhere;
+}
+
 .contact-item__value {
   font-size: 15px;
   font-weight: 700;
@@ -1812,6 +1819,12 @@ h3 {
     display: inline-flex;
   }
 
+  .split-grid,
+  .stats-appointment-split,
+  .contact-grid {
+    gap: 28px;
+  }
+
   .filter-row,
   .hero-search-bar {
     grid-template-columns: 1fr;
@@ -1837,14 +1850,83 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
   .section {
-    padding: 56px 0;
+    padding: 44px 0;
+  }
+
+  .section-header {
+    margin-bottom: 26px;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  .page-hero {
+    padding: 36px 0 30px;
+  }
+
+  .utility-bar {
+    padding: 6px 0;
+    font-size: 12px;
+  }
+
+  .utility-bar__inner {
+    gap: 8px;
+  }
+
+  .utility-bar__group {
+    gap: 10px;
+  }
+
+  .utility-bar__group:first-child .utility-link,
+  .utility-bar__group:last-child .utility-link:not(:first-child) {
+    display: none;
+  }
+
+  .navbar {
+    min-height: 64px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand__mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand__name {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .brand__sub {
+    font-size: 11px;
+  }
+
+  .nav-actions .btn--emergency {
+    display: none;
+  }
+
+  .mobile-drawer {
+    padding: 14px 16px 20px;
+  }
+
+  .mobile-drawer .btn--emergency {
+    width: 100%;
+    text-align: center;
   }
 
   .quick-actions-row,
-  .caritas-stats-grid,
   .hotline-strip__grid,
-  .metrics-strip,
   .doctors-grid,
   .cards-grid-4,
   .cards-grid-3,
@@ -1855,20 +1937,200 @@ h3 {
     grid-template-columns: 1fr;
   }
 
+  .caritas-stats-grid,
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .metrics-strip {
+    margin-top: 28px;
+  }
+
+  .metrics-strip .metric-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .caritas-stat-box,
+  .metric-card {
+    padding: 14px;
+  }
+
+  .caritas-stat-box__num,
+  .metric-card__value {
+    font-size: 1.6rem;
+  }
+
   .hero-slider--banner .hero-slider__viewport {
-    height: 360px;
+    height: 430px;
+  }
+
+  .hero-slider--banner .hero-slider__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 16, 12, 0.5) 0%,
+      rgba(24, 16, 12, 0.72) 50%,
+      rgba(24, 16, 12, 0.88) 100%
+    );
+  }
+
+  .hero-slider--banner .hero-slider__content {
+    top: 46%;
   }
 
   .hero-slider__inner {
-    padding: 0 20px;
+    padding: 0 18px;
+  }
+
+  .hero-slider--banner .hero-slider__title {
+    font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .hero-slider--banner .hero-slider__caption {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+
+  .hero-slider__cta-row {
+    gap: 8px;
+  }
+
+  .hero-slider__cta-row .btn {
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+
+  .hero-slider--banner .hero-slider__dots {
+    bottom: 36px;
   }
 
   .hero-slider--banner .hero-slider__arrow {
     display: none;
   }
 
-  .utility-bar {
+  .hero-dock-wrap {
+    margin-top: -22px;
+    padding-bottom: 18px;
+  }
+
+  .hero-dock {
+    padding: 14px;
+    border-radius: var(--radius-lg);
+  }
+
+  .quick-actions-row {
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+
+  .quick-action-tile {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .dock-shortcuts {
+    gap: 8px;
+  }
+
+  .filter-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-toolbar > *,
+  .dock-shortcuts,
+  .dock-shortcuts__pills,
+  #doc-dept-pills,
+  .tabs {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .dock-shortcuts__pills,
+  #doc-dept-pills,
+  .tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .dock-shortcuts__pills::-webkit-scrollbar,
+  #doc-dept-pills::-webkit-scrollbar,
+  .tabs::-webkit-scrollbar {
     display: none;
+  }
+
+  .day-pills {
+    gap: 6px;
+  }
+
+  .day-pill {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tab-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .filter-toolbar,
+  .appointment-panel,
+  .panel-card,
+  .doctor-card,
+  .dept-card,
+  .facility-card,
+  .collab-card,
+  .mission-box {
+    padding: 18px;
+  }
+
+  .site-footer {
+    padding: 44px 0 24px;
+  }
+
+  .footer-grid {
+    gap: 24px;
+    padding-bottom: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 18px;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-slider__cta-row .btn {
+    flex: 1 1 auto;
+  }
+
+  .caritas-stats-grid,
+  .metrics-strip {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -1123,7 +1123,7 @@
         docListEl.innerHTML = DATA.doctors
           .map(
             (d, idx) => `
-            <div class="contact-item" style="justify-content:space-between; align-items:center;">
+            <div class="contact-item" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
               <div>
                 <span class="dept-tag" style="margin-bottom:4px;">${escapeHtml(d.department)}</span>
                 <div style="font-weight:800; font-size:14.5px;">${escapeHtml(d.name)} <span style="font-weight:600; color:var(--ink-secondary);">(${escapeHtml(d.qualification)})</span></div>
@@ -1375,7 +1375,7 @@
         facListEl.innerHTML = list
           .map(
             (f, idx) => `
-            <div class="contact-item" style="justify-content:space-between; align-items:center;">
+            <div class="contact-item" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
               <div>
                 <span class="dept-tag" style="margin-bottom:4px;">${escapeHtml(f.badge)}</span>
                 <div style="font-weight:800; font-size:14.5px;">${escapeHtml(f.title)}</div>
