@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Doctors — Kaduthuruthy Co-operative Hospital (KCH)</title>
+  <meta
+    name="description"
+    content="Outpatient consultation timings and qualifications for doctors at Kaduthuruthy Co-operative Hospital."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/jpeg" href="assets/images/kch-logo.jpg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Our Doctors</span>
+        </div>
+        <h1>Our Doctors &amp; OPD Timings</h1>
+        <p class="lead">
+          Browse doctor qualifications, hospital collaborations, and outpatient consultation schedules across all departments.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="doctor-finder">
+          <div class="filter-toolbar">
+            <div>
+              <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); margin-bottom:8px;">
+                Filter by Department
+              </div>
+              <div class="day-pills" id="doc-dept-pills" role="group" aria-label="Filter by department"></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); margin-bottom:8px;">
+                  Filter by Day
+                </div>
+                <div class="day-pills" id="doc-day-pills" role="group" aria-label="Filter by OPD day"></div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" id="doc-reset-btn" class="btn btn--secondary btn--sm">Reset Filters</button>
+                <button type="button" onclick="window.print()" class="btn btn--primary btn--sm">Print Schedule</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="doctors-count">Loading specialists...</span>
+            <span>For enquiries call <a href="tel:+919495202574" style="color:var(--brand-primary); font-weight:700;">+91 9495202574</a> / <a href="tel:04829282574" style="color:var(--brand-primary); font-weight:700;">04829-282574</a></span>
+          </div>
+
+          <div class="doctors-grid" id="doctors-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/hospital-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

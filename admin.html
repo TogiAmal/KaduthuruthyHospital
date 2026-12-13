@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — Kaduthuruthy Co-operative Hospital (KCH)</title>
+  <meta name="description" content="Authenticated Admin Portal to upload images and update doctors, OPD schedules, events, facilities, and hospital details." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/jpeg" href="assets/images/kch-logo.jpg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Admin Portal</span>
+        </div>
+        <h1>KCH Admin Content &amp; Image Manager</h1>
+        <p class="lead">
+          Upload hero slider and event images, and add or update doctor OPD timings, facilities, recent events, and official hospital details.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Admin Login View -->
+        <div id="admin-login-section" class="panel-card" style="max-width:480px; margin:0 auto;">
+          <span class="eyebrow">Administrator Access</span>
+          <h2 style="font-size:1.6rem;">Sign In to Admin Portal</h2>
+          <p class="lead" style="font-size:14.5px; margin-bottom:20px;">
+            Enter your KCH administrator credentials to add images and update hospital details.
+          </p>
+
+          <form id="admin-login-form" class="form-grid">
+            <div class="field">
+              <label for="admin-username">Username *</label>
+              <input id="admin-username" type="text" class="form-control" required autocomplete="username" placeholder="Enter admin username" />
+            </div>
+            <div class="field">
+              <label for="admin-password">Password *</label>
+              <input id="admin-password" type="password" class="form-control" required autocomplete="current-password" placeholder="Enter password" />
+            </div>
+            <div id="admin-login-error" style="display:none; color:var(--emergency); background:var(--emergency-bg); padding:10px 14px; border-radius:var(--radius-sm); font-size:13.5px; font-weight:600;"></div>
+            <button type="submit" class="btn btn--primary" style="width:100%;">Sign In</button>
+          </form>
+
+          <p style="margin:16px 0 0; font-size:12.5px; color:var(--ink-muted);">
+            Configured via <code>KCH_ADMIN_USER</code> / <code>KCH_ADMIN_PASS</code> on the server (see documentation for local defaults).
+          </p>
+        </div>
+
+        <!-- Authenticated Admin Dashboard -->
+        <div id="admin-dashboard-section" hidden>
+          <div class="panel-card" style="margin-bottom:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;">Authenticated Session</span>
+              <div style="font-weight:800; font-size:1.05rem;">
+                Signed in as <span id="admin-user-label" style="color:var(--brand-primary);">admin</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="index.html" class="btn btn--secondary btn--sm">View Public Site</a>
+              <button type="button" id="admin-logout-btn" class="btn btn--emergency btn--sm">Sign Out</button>
+            </div>
+          </div>
+
+          <!-- Admin Section Tabs -->
+          <div class="tabs" id="admin-tabs" role="tablist" aria-label="Admin management sections">
+            <button type="button" class="tab-btn is-active" data-admin-tab="slides">Hero Slider Images</button>
+            <button type="button" class="tab-btn" data-admin-tab="doctors">Doctors &amp; OPD Schedules</button>
+            <button type="button" class="tab-btn" data-admin-tab="events">Recent Events &amp; Photos</button>
+            <button type="button" class="tab-btn" data-admin-tab="hospital">Facilities &amp; Hospital Info</button>
+          </div>
+
+          <!-- TAB 1: Hero Slider Images -->
+          <div id="admin-pane-slides" class="admin-grid">
+            <div class="panel-card">
+              <span class="eyebrow" id="slide-form-mode">Add New Slide</span>
+              <h2 style="font-size:1.45rem;" id="slide-form-heading">Upload Hero Slide Image</h2>
+              <p class="lead" style="font-size:14px; margin-bottom:16px;">
+                Upload JPG, PNG, WebP, or GIF (up to 5 MB) or enter an image URL.
+              </p>
+
+              <form id="admin-slide-form" class="form-grid">
+                <input type="hidden" id="slide-edit-id" value="" />
+                <div class="field">
+                  <label for="slide-file-input">Upload Image File</label>
+                  <div class="upload-dropzone" id="upload-dropzone" tabindex="0" role="button" aria-label="Click or drag an image file to upload">
+                    <div style="font-weight:700; color:var(--brand-primary); margin-bottom:4px;">Click to browse or drag &amp; drop an image</div>
+                    <div style="font-size:12.5px; color:var(--ink-muted);">Recommended landscape 4:3 (e.g., 1200×900px)</div>
+                    <input id="slide-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" />
+                  </div>
+                  <div class="upload-preview" id="upload-preview" hidden>
+                    <img id="upload-preview-img" alt="Selected slide preview" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="slide-url-input">Or Image URL / Workspace Path</label>
+                  <input id="slide-url-input" type="text" class="form-control" placeholder="e.g., assets/images/hero-hospital.jpg" />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="slide-badge-input">Badge Label</label>
+                    <input id="slide-badge-input" type="text" class="form-control" maxlength="60" placeholder="e.g., 24 Hours Casualty" />
+                  </div>
+                  <div class="field">
+                    <label for="slide-title-input">Slide Title *</label>
+                    <input id="slide-title-input" type="text" class="form-control" maxlength="120" required placeholder="e.g., Welcome to KCH" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="slide-caption-input">Short Caption</label>
+                  <textarea id="slide-caption-input" rows="2" class="form-control" maxlength="220" placeholder="Optional caption shown on the slide"></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn--primary" id="slide-submit-btn">Add Slide to Hero</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="slide-cancel-edit" hidden>Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div style="display:grid; gap:24px;">
+              <div class="panel-card">
+                <h2 style="font-size:1.35rem; margin-bottom:14px;">Existing Hero Slides</h2>
+                <div class="slides-list" id="admin-slides-list"></div>
+              </div>
+
+              <div class="panel-card">
+                <h3 style="margin-bottom:12px;">Live Hero Slider Preview</h3>
+                <div
+                  class="hero-slider"
+                  id="hero-slider"
+                  role="region"
+                  aria-roledescription="carousel"
+                  aria-label="Live Hero Slider Preview"
+                  tabindex="0"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Doctors & OPD Schedules -->
+          <div id="admin-pane-doctors" class="admin-grid" hidden>
+            <div class="panel-card">
+              <span class="eyebrow" id="doc-form-mode">Add Doctor</span>
+              <h2 style="font-size:1.45rem;" id="doc-form-heading">Add or Update Doctor &amp; OPD Timing</h2>
+              <form id="admin-doctor-form" class="form-grid">
+                <input type="hidden" id="ad-doc-edit-index" value="" />
+                <div class="field">
+                  <label for="ad-doc-name">Doctor Name *</label>
+                  <input id="ad-doc-name" type="text" class="form-control" required placeholder="e.g., Dr. Cyriac George" />
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="ad-doc-qual">Qualification *</label>
+                    <input id="ad-doc-qual" type="text" class="form-control" required placeholder="e.g., MBBS, MD" />
+                  </div>
+                  <div class="field">
+                    <label for="ad-doc-dept">Department *</label>
+                    <select id="ad-doc-dept" class="form-control" required></select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ad-doc-schedule">OPD Timing Text *</label>
+                  <input id="ad-doc-schedule" type="text" class="form-control" required placeholder="e.g., Monday to Saturday • 9 a.m. Onwards" />
+                </div>
+                <div class="field">
+                  <label for="ad-doc-affil">Affiliation</label>
+                  <input id="ad-doc-affil" type="text" class="form-control" placeholder="e.g., KCH Consultant / Caritas Hospital" />
+                </div>
+                <div class="field">
+                  <label>Consultation Days</label>
+                  <div style="display:flex; flex-wrap:wrap; gap:10px;" id="ad-doc-days">
+                    <label class="checkbox-field"><input type="checkbox" value="1" checked /> Mon</label>
+                    <label class="checkbox-field"><input type="checkbox" value="2" checked /> Tue</label>
+                    <label class="checkbox-field"><input type="checkbox" value="3" checked /> Wed</label>
+                    <label class="checkbox-field"><input type="checkbox" value="4" checked /> Thu</label>
+                    <label class="checkbox-field"><input type="checkbox" value="5" checked /> Fri</label>
+                    <label class="checkbox-field"><input type="checkbox" value="6" checked /> Sat</label>
+                    <label class="checkbox-field"><input type="checkbox" value="0" /> Sun / On Call</label>
+                  </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn--primary" id="doc-submit-btn">Save Doctor</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="doc-cancel-edit" hidden>Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h2 style="font-size:1.35rem; margin-bottom:14px;">Current Doctors (<span id="admin-doctors-count">0</span>)</h2>
+              <div class="slides-list" id="admin-doctors-list" style="max-height:620px; overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Recent Events & Photos -->
+          <div id="admin-pane-events" class="admin-grid" hidden>
+            <div class="panel-card">
+              <span class="eyebrow" id="evt-form-mode">Add Event</span>
+              <h2 style="font-size:1.45rem;" id="evt-form-heading">Add or Update Event &amp; Photo</h2>
+              <form id="admin-event-form" class="form-grid">
+                <input type="hidden" id="ad-evt-edit-index" value="" />
+                <div class="field">
+                  <label for="evt-file-input">Upload Event Photo (Optional)</label>
+                  <div class="upload-dropzone" id="evt-dropzone" tabindex="0" role="button" aria-label="Click or drag an event image to upload">
+                    <div style="font-weight:700; color:var(--brand-primary); margin-bottom:4px;">Click to browse or drag &amp; drop event image</div>
+                    <div style="font-size:12.5px; color:var(--ink-muted);">JPG, PNG, WebP, or GIF up to 5 MB</div>
+                    <input id="evt-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" />
+                  </div>
+                  <div class="upload-preview" id="evt-preview" hidden>
+                    <img id="evt-preview-img" alt="Event image preview" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ad-evt-image-url">Or Event Image Path / URL (Optional)</label>
+                  <input id="ad-evt-image-url" type="text" class="form-control" placeholder="e.g., assets/images/events/doctors-day.jpg" />
+                </div>
+                <div class="field">
+                  <label for="ad-evt-title">Event Title *</label>
+                  <input id="ad-evt-title" type="text" class="form-control" required placeholder="e.g., St. Michael's HSS Kaduthuruthy Doctor's Day Celebration" />
+                </div>
+                <div class="field">
+                  <label for="ad-evt-date">Date / Event Tag</label>
+                  <input id="ad-evt-date" type="text" class="form-control" placeholder="e.g., Community Event" />
+                </div>
+                <div class="field">
+                  <label for="ad-evt-desc">Description</label>
+                  <textarea id="ad-evt-desc" rows="2" class="form-control" placeholder="Short summary of the event"></textarea>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn--primary" id="evt-submit-btn">Save Event</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="evt-cancel-edit" hidden>Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h2 style="font-size:1.35rem; margin-bottom:14px;">Published Events</h2>
+              <div class="slides-list" id="admin-events-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Facilities & Hospital Details -->
+          <div id="admin-pane-hospital" class="admin-grid" hidden>
+            <div class="panel-card">
+              <span class="eyebrow">Hospital Facilities</span>
+              <h2 style="font-size:1.45rem;">Add or Update Facility</h2>
+              <form id="admin-facility-form" class="form-grid" style="margin-bottom:20px;">
+                <input type="hidden" id="ad-fac-edit-index" value="" />
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="ad-fac-title">Facility Title *</label>
+                    <input id="ad-fac-title" type="text" class="form-control" required placeholder="e.g., Digital X-Ray" />
+                  </div>
+                  <div class="field">
+                    <label for="ad-fac-badge">Badge *</label>
+                    <input id="ad-fac-badge" type="text" class="form-control" required placeholder="e.g., Radiography" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ad-fac-desc">Description *</label>
+                  <textarea id="ad-fac-desc" rows="2" class="form-control" required placeholder="Brief description of the facility"></textarea>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn--primary" id="fac-submit-btn">Save Facility</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="fac-cancel-edit" hidden>Cancel Edit</button>
+                </div>
+              </form>
+              <div class="slides-list" id="admin-facilities-list" style="max-height:360px; overflow-y:auto;"></div>
+            </div>
+
+            <div class="panel-card">
+              <span class="eyebrow">Official Hospital Info</span>
+              <h2 style="font-size:1.45rem;">Update Motto, Mission, Overview &amp; Contact</h2>
+              <form id="admin-info-form" class="form-grid">
+                <div class="field">
+                  <label for="ad-welcome">Welcome Heading *</label>
+                  <input id="ad-welcome" type="text" class="form-control" required />
+                </div>
+                <div class="field">
+                  <label for="ad-overview">About KCH Overview *</label>
+                  <textarea id="ad-overview" rows="3" class="form-control" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="ad-motto">Hospital Motto *</label>
+                  <input id="ad-motto" type="text" class="form-control" required />
+                </div>
+                <div class="field">
+                  <label for="ad-mission">Our Mission *</label>
+                  <textarea id="ad-mission" rows="2" class="form-control" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="ad-vision">Our Vision *</label>
+                  <textarea id="ad-vision" rows="2" class="form-control" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="ad-address">Campus Address *</label>
+                  <input id="ad-address" type="text" class="form-control" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="ad-mobile">Mobile Helpline *</label>
+                    <input id="ad-mobile" type="text" class="form-control" required />
+                  </div>
+                  <div class="field">
+                    <label for="ad-landline1">Landline 1 *</label>
+                    <input id="ad-landline1" type="text" class="form-control" required />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="ad-landline2">Landline 2</label>
+                    <input id="ad-landline2" type="text" class="form-control" />
+                  </div>
+                  <div class="field">
+                    <label for="ad-emails">Emails (comma separated)</label>
+                    <input id="ad-emails" type="text" class="form-control" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn--primary">Save Hospital Details</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/hospital-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "kaduthuruthy-hospital-web",
+  "version": "2.0.0",
+  "description": "Redesigned patient-first web experience and documentation for The Kaduthuruthy Co-operative Hospital Ltd. No. K379.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

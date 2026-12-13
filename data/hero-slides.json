@@ -1,0 +1,26 @@
+[
+  {
+    "id": "slide-campus",
+    "image": "assets/images/kch-building.jpg",
+    "badge": "Est. 1972 • Reg. No. K379",
+    "title": "Welcome to Kaduthuruthy Co-operative Hospital",
+    "caption": "Where Compassionate Care Meets Community Service! • Great medical care with perfect service.",
+    "active": true
+  },
+  {
+    "id": "slide-welcome",
+    "image": "assets/images/hero-hospital.jpg",
+    "badge": "Pala Road, Kaduthuruthy",
+    "title": "Compassionate Care & Modern Facilities",
+    "caption": "Committed to serving the community with affordable healthcare and 24 Hours Casualty & Trauma Care.",
+    "active": true
+  },
+  {
+    "id": "slide-care-team",
+    "image": "assets/images/care-team.jpg",
+    "badge": "Caritas & Lakeshore Collaborations",
+    "title": "30 Doctors & 22 Clinical Departments",
+    "caption": "49-bedded philanthropic hospital serving Kottayam District with 24 Hours Casualty & Trauma Care.",
+    "active": true
+  }
+]
